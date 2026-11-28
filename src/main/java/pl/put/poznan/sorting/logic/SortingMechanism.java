@@ -33,17 +33,23 @@ public class SortingMechanism {
         this.sortIndex = index;
     }
 
-    public void sort(String text) {
+    public double sort(String text) {
 
         Sorters sorter = resolveSorter(text);
 
         boolean isDesc = "desc".equalsIgnoreCase(order);
+
+        long startTime = System.nanoTime();
 
         if (numbers != null) {
             sortNumbers(sorter, isDesc);
         } else if (objects != null) {
             sortObjects(sorter, isDesc);
         }
+
+        long endTime = System.nanoTime();
+        long nanoDuration = endTime - startTime;
+        return (nanoDuration / 1000000.0) / 1000.0;
     }
 
     private void sortNumbers( Sorters sorter, boolean isDesc) {

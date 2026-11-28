@@ -3,15 +3,15 @@ package pl.put.poznan.sorting.rest.Responses;
 public class ObjectSortResponse {
     private final long[][] result;
     private final String algorithm;
-    private final String order;
+    private final double time;
 
-    public ObjectSortResponse(long[][] result, String algorithm, String order) {
+    public ObjectSortResponse(long[][] result, String algorithm, double time) {
         this.result = result;
         this.algorithm = algorithm;
-        this.order = order;
+        this.time = time;
     }
 
     public long[][] getResult() { return result; }
     public String getAlgorithm() { return algorithm; }
-    public String getOrder() { return order; }
+    public double getTime() { return time; }
 }

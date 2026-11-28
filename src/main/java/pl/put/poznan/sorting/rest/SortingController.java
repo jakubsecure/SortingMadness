@@ -32,8 +32,8 @@ public class SortingController {
 
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order);
-            sorter.sort(algorithm);
-            return new SortResponse(sorter.getNumbers(), algorithm, order);
+            double time = sorter.sort(algorithm);
+            return new SortResponse(sorter.getNumbers(), algorithm, time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
@@ -52,8 +52,8 @@ public class SortingController {
 
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index);
-            sorter.sort(algorithm);
-            return new ObjectSortResponse(sorter.getObjects(), algorithm, order);
+            double time = sorter.sort(algorithm);
+            return new ObjectSortResponse(sorter.getObjects(), algorithm, time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
