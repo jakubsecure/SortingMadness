@@ -14,7 +14,7 @@ Wejściowy format danych:
 ```
 {
   "data": [8, 3, 5, 1],
-  "algorithm": "quick/bubble/merge/insert/choose/bogo/auto/...",
+  "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "order": "asc/desc",
   "iterations": 0
 }
@@ -25,7 +25,7 @@ Wyjściowy format danych:
 ```
 {
   "result": [1, 3, 5, 8],
-  "algorithm": "quick/bubble/merge/insert/choose/bogo/auto/...",
+  "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "time": 0.0005 // [s]
 }
 ```
@@ -37,7 +37,7 @@ Wejściowy format danych:
 ```
 {
   "data": [[8, 3, 5], [1, 3, 6]],
-  "algorithm": "quick/bubble/merge/insert/choose/bogo/auto/...",
+  "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "order": "asc/desc",
   "index": 0,
   "iterations": 0
@@ -49,7 +49,7 @@ Wyjściowy format danych:
 ```
 {
   "result": [[1, 3, 6], [8, 3, 5]],
-  "algorithm": "quick/bubble/merge/insert/choose/bogo/auto/...",
+  "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "time": 0.002 // [s]
 }
 ```
