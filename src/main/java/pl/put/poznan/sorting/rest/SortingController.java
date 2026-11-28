@@ -13,6 +13,8 @@ import pl.put.poznan.sorting.rest.Requests.SortRequest;
 import pl.put.poznan.sorting.rest.Responses.ObjectSortResponse;
 import pl.put.poznan.sorting.rest.Responses.SortResponse;
 
+import java.util.Objects;
+
 
 @RestController
 @RequestMapping("/api")
@@ -26,7 +28,7 @@ public class SortingController {
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
-        String order = normalize(request.getOrder(), "asc");
+        String order = validateOrder(normalize(request.getOrder(), "asc"));
 
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order);
@@ -45,7 +47,7 @@ public class SortingController {
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
-        String order = normalize(request.getOrder(), "asc");
+        String order = validateOrder(normalize(request.getOrder(), "asc"));
         int index = request.getIndex() == null ? 0 : request.getIndex();
 
         try {
@@ -61,5 +63,9 @@ public class SortingController {
         return (value == null || value.isBlank()) ? defaultValue : value.trim().toLowerCase();
     }
     
-
+    private String validateOrder(String orderName){
+        if (!Objects.equals(orderName, "asc") && !Objects.equals(orderName, "desc"))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, orderName + " is not a valid sorting order.");
+        return orderName;
+    }
 }
