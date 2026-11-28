@@ -25,22 +25,16 @@ public class SortingController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
-        String algorithm = request.getAlgorithm() == null ? "bubble" : request.getAlgorithm().toLowerCase();
-        if (!algorithm.equals("bubble") /* || ... */) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported algorithm: " + algorithm );
-        }
-        
-        String order = request.getOrder() == null ? "asc" : request.getOrder().toLowerCase();
-        if (!order.equals("asc") && !order.equals("desc")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Order must be 'asc' or 'desc'.");
-        }
+        String algorithm = normalize(request.getAlgorithm(), "bubble");
+        String order = normalize(request.getOrder(), "asc");
 
-        SortingMechanism sorter = new SortingMechanism(request.getData().clone(), request.getOrder());
-        sorter.sort(algorithm);
-        long[] result = sorter.getNumbers();
- 
-
-        return new SortResponse(result, algorithm, order);
+        try {
+            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order);
+            sorter.sort(algorithm);
+            return new SortResponse(sorter.getNumbers(), algorithm, order);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
+        }
     }
 
     @PostMapping(path = "/objects-sort", consumes = "application/json", produces = "application/json")
@@ -50,21 +44,21 @@ public class SortingController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
-        String algorithm = request.getAlgorithm() == null ? "bubble" : request.getAlgorithm().toLowerCase(); 
-        if (!algorithm.equals("bubble")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported algorithm: " + algorithm);
+        String algorithm = normalize(request.getAlgorithm(), "bubble");
+        String order = normalize(request.getOrder(), "asc");
+        int index = request.getIndex() == null ? 0 : request.getIndex();
+
+        try {
+            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index);
+            sorter.sort(algorithm);
+            return new ObjectSortResponse(sorter.getObjects(), algorithm, order);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
+    }
 
-        String order = request.getOrder() == null ? "asc" : request.getOrder().toLowerCase();
-        if (!order.equals("asc") && !order.equals("desc")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Order must be 'asc' or 'desc'.");
-        }
-
-        SortingMechanism sorter = new SortingMechanism(request.getData().clone(), request.getOrder());
-        sorter.sort(algorithm);
-        long[][] result = sorter.getObjects();
-
-        return new ObjectSortResponse(result, algorithm, order);
+    private String normalize(String value, String defaultValue) {
+        return (value == null || value.isBlank()) ? defaultValue : value.trim().toLowerCase();
     }
     
 
