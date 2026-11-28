@@ -23,7 +23,7 @@ public class SortingController {
     @PostMapping(path = {"/sort", "/numbers-sort"}, consumes = "application/json", produces = "application/json")
     public SortResponse sort(@RequestBody SortRequest request) {
 
-        if (request == null || request.getData() == null) {
+        if (request == null || request.getData() == null || request.getData().length == 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
@@ -42,7 +42,7 @@ public class SortingController {
     @PostMapping(path = "/objects-sort", consumes = "application/json", produces = "application/json")
     public ObjectSortResponse sortObjects(@RequestBody ObjectSortRequest request) {
 
-        if (request == null || request.getData() == null) {
+        if (request == null || request.getData() == null || request.getData().length == 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
