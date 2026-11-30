@@ -1,10 +1,14 @@
 package pl.put.poznan.sorting.logic.Algorithms;
 
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
+
 import java.util.Comparator;
 
 public class SelectionSort<T> implements SortInterface<T> {
-    public void sort(T[] data, Comparator<? super T> comparator) {
+    public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         for (int i = 0; i < data.length - 1; i++) {
+            if(!ctx.NextStep()) return;
+
             int min = i;
 
             for (int j = i + 1; j < data.length; j++) {

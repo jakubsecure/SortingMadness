@@ -16,7 +16,7 @@ Wejściowy format danych:
   "data": [8, 3, 5, 1],
   "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "order": "asc/desc",
-  "iterations": 0
+  "iterations": 100
 }
 ```
 
@@ -40,7 +40,7 @@ Wejściowy format danych:
   "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
   "order": "asc/desc",
   "index": 0,
-  "iterations": 0
+  "iterations": 100
 }
 ```
 
@@ -53,3 +53,8 @@ Wyjściowy format danych:
   "time": 0.002 // [s]
 }
 ```
+
+## Dodatkowe informacje
+
+Wejściowy parametr "iterations" jest opcjonalny i określa on maksymalną liczbę wykonanych iteracji algorytmu sortującego.\
+Podanie wartości null dla parametru "iterations" defniuje nieograniczoną liczbę kroków.

@@ -1,11 +1,14 @@
 package pl.put.poznan.sorting.logic.Algorithms;
 
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
+
 import java.util.Comparator;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class BogoSort<T> implements SortInterface<T> {
-    public void sort(T[] data, Comparator<? super T> comparator) {
+    public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         while (!isSorted(data, comparator)) {
+            if (!ctx.NextStep()) return;
             shuffle(data);
         }
     }

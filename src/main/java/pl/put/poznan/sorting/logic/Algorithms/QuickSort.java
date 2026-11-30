@@ -1,20 +1,23 @@
 package pl.put.poznan.sorting.logic.Algorithms;
 
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
+
 import java.util.Comparator;
 
 public class QuickSort<T> implements SortInterface<T> {
-    public void sort(T[] data, Comparator<? super T> comparator) {
-        quickSort(data, 0, data.length - 1, comparator);
+    public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
+        quickSort(data, 0, data.length - 1, comparator, ctx);
     }
 
-    private void quickSort(T[] data, int low, int high, Comparator<? super T> comparator) {
-        if (low >= high) {
+    private void quickSort(T[] data, int low, int high, Comparator<? super T> comparator, IterationContext ctx) {
+        if (low >= high || ctx.getIsLimitReached()) {
             return;
         }
-        int pivotIndex = partition(data, low, high, comparator);
+        if (!ctx.NextStep()) return;
 
-        quickSort(data, low, pivotIndex - 1, comparator);
-        quickSort(data, pivotIndex + 1, high, comparator);
+        int pivotIndex = partition(data, low, high, comparator);
+        quickSort(data, low, pivotIndex - 1, comparator, ctx);
+        quickSort(data, pivotIndex + 1, high, comparator, ctx);
     }
 
     private int partition(T[] data, int low, int high, Comparator<? super T> comparator) {

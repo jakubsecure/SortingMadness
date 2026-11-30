@@ -31,7 +31,7 @@ public class SortingController {
         String order = validateOrder(normalize(request.getOrder(), "asc"));
 
         try {
-            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order);
+            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, request.getIterations());
             double time = sorter.sort(algorithm);
             return new SortResponse(sorter.getNumbers(), algorithm, time);
         } catch (IllegalArgumentException e) {
@@ -51,7 +51,7 @@ public class SortingController {
         int index = request.getIndex() == null ? 0 : request.getIndex();
 
         try {
-            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index);
+            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
             return new ObjectSortResponse(sorter.getObjects(), algorithm, time);
         } catch (IllegalArgumentException e) {
