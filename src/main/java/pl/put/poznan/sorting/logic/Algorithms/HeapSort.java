@@ -1,16 +1,20 @@
 package pl.put.poznan.sorting.logic.Algorithms;
 
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
+
 import java.util.Comparator;
 
 public class HeapSort<T> implements SortInterface<T> {
-    public void sort(T[] data, Comparator<? super T> comparator) {
+    public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         int n = data.length;
 
         for (int i = n / 2 - 1; i >= 0; i--) {
+            if (!ctx.NextStep()) return;
             heapify(data, n, i, comparator);
         }
 
         for (int end = n - 1; end > 0; end--) {
+            if (!ctx.NextStep()) return;
             swap(data, 0, end);
             heapify(data, end, 0, comparator);
         }

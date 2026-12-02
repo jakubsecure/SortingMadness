@@ -6,6 +6,7 @@ public class ObjectSortRequest {
     private String algorithm = "bubble";
     private String order = "asc";
     private Integer index = 0;
+    private Integer iterations = null;
 
     public long[][] getData() { return data; }
     public void setData(long[][] data) { this.data = data; }
@@ -15,4 +16,6 @@ public class ObjectSortRequest {
     public void setOrder(String order) { this.order = order; }
     public Integer getIndex() { return index; }
     public void setIndex(Integer index) { this.index = index; }
+    public Integer getIterations() { return iterations; }
+    public void setIterations(Integer iterations) { this.iterations = iterations; }
 }

@@ -1,27 +1,32 @@
 package pl.put.poznan.sorting.logic.Algorithms;
 
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
+
 import java.util.Arrays;
 import java.util.Comparator;
 
 public class MergeSort<T> implements SortInterface<T> {
-    public void sort(T[] data, Comparator<? super T> comparator) {
+    public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         if (data.length < 2) {
             return;
         }
 
         T[] aux = Arrays.copyOf(data, data.length);
-        mergeSort(data, aux, 0, data.length - 1, comparator);
+        mergeSort(data, aux, 0, data.length - 1, comparator, ctx);
     }
 
-    private void mergeSort(T[] data, T[] aux, int left, int right, Comparator<? super T> comparator) {
-        if (left >= right) {
+    private void mergeSort(T[] data, T[] aux, int left, int right, Comparator<? super T> comparator, IterationContext ctx) {
+        if (left >= right || ctx.getIsLimitReached()) {
             return;
         }
 
         int mid = left + (right - left) / 2;
 
-        mergeSort(data, aux, left, mid, comparator);
-        mergeSort(data, aux, mid + 1, right, comparator);
+        mergeSort(data, aux, left, mid, comparator, ctx);
+        mergeSort(data, aux, mid + 1, right, comparator, ctx);
+
+        if (!ctx.NextStep()) return;
+
         merge(data, aux, left, mid, right, comparator);
     }
 

@@ -1,6 +1,9 @@
 package pl.put.poznan.sorting.logic;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import pl.put.poznan.sorting.logic.Algorithms.Sorters;
+import pl.put.poznan.sorting.logic.Utils.IterationContext;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -18,19 +21,26 @@ public class SortingMechanism {
 
     private long objects[][];
 
+    private final Integer iterations;
 
-    public SortingMechanism(long[] nbs, String ord){
+
+    public SortingMechanism(long[] nbs, String ord, Integer iterations){
+        validateNumberOfIterations(iterations);
+
         this.numbers = nbs;
         this.order = ord;
         this.sortIndex = 0;
+        this.iterations = iterations;
     }
 
-    public SortingMechanism(long[][] objs, String ord, int index) {
+    public SortingMechanism(long[][] objs, String ord, int index, Integer iterations) {
         validateSortIndex(objs, index);
+        validateNumberOfIterations(iterations);
 
         this.objects = objs;
         this.order = ord;
         this.sortIndex = index;
+        this.iterations = iterations;
     }
 
     public double sort(String text) {
@@ -59,7 +69,7 @@ public class SortingMechanism {
         Long[] boxed = Arrays.stream(numbers).boxed().toArray(Long[]::new);
         Comparator<Long> comparator = isDesc ? Comparator.reverseOrder() : Comparator.naturalOrder();
 
-        sorter.sort(boxed, comparator);
+        sorter.sort(boxed, comparator, new IterationContext(iterations));
 
         for (int i = 0; i < numbers.length; i++) {
             numbers[i] = boxed[i];
@@ -75,7 +85,7 @@ public class SortingMechanism {
             comparator = comparator.reversed();
         }
 
-        sorter.sort(objects, comparator);
+        sorter.sort(objects, comparator, new IterationContext(iterations));
     }
 
     private void validateSortIndex(long[][] objs, int index) {
@@ -111,5 +121,10 @@ public class SortingMechanism {
 
     public long[][] getObjects(){
         return this.objects;
+    }
+
+    // accepting null for not defined iteration count
+    private void validateNumberOfIterations(Integer iterations) {
+        if (iterations != null && iterations < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Number of iterations cannot be negative.");
     }
 }
