@@ -16,10 +16,30 @@ import pl.put.poznan.sorting.rest.Responses.SortResponse;
 import java.util.Objects;
 
 
+/**
+ * REST controller exposing endpoints for sorting numeric arrays, (text data - to be implemented) and complex objects.
+ * <p>
+ * Handles input validation, normalizes optional request parameters (such as default
+ * algorithm {@code "bubble"} and default sort order {@code "asc"}), delegates execution
+ * to {@link SortingMechanism}, and maps validation or argument errors to HTTP 400
+ * {@link ResponseStatusException}.
+ */
 @RestController
 @RequestMapping("/api")
 public class SortingController {
 
+
+    /**
+     * Sorts an array of numbers using the requested algorithm and sort order.
+     *
+     * @param request the JSON request payload containing numeric data and optional
+     *                sorting parameters ({@code algorithm}, {@code order}, {@code iterations})
+     * @return a {@link SortResponse} containing the sorted numbers, resolved algorithm name,
+     *         and elapsed execution time
+     * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
+     *                                if {@code order} is invalid, or if {@link SortingMechanism}
+     *                                rejects the input or algorithm
+     */
     @PostMapping(path = {"/sort", "/numbers-sort"}, consumes = "application/json", produces = "application/json")
     public SortResponse sort(@RequestBody SortRequest request) {
 
@@ -39,6 +59,18 @@ public class SortingController {
         }
     }
 
+    /**
+     * Sorts an array of objects using the requested algorithm, sort order, and field index.
+     *
+     * @param request the JSON request payload containing object data, optional field
+     *                {@code index}, and optional sorting parameters ({@code algorithm},
+     *                {@code order}, {@code iterations})
+     * @return an {@link ObjectSortResponse} containing the sorted objects, resolved algorithm
+     *         name, and elapsed execution time
+     * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
+     *                                if {@code order} is invalid, or if {@link SortingMechanism}
+     *                                rejects the input or algorithm
+     */
     @PostMapping(path = "/objects-sort", consumes = "application/json", produces = "application/json")
     public ObjectSortResponse sortObjects(@RequestBody ObjectSortRequest request) {
 
@@ -59,10 +91,28 @@ public class SortingController {
         }
     }
 
+
+    /**
+     * Normalizes a string value by trimming whitespace and converting to lowercase,
+     * falling back to {@code defaultValue} when the input is {@code null} or blank.
+     *
+     * @param value        the raw input string to normalize
+     * @param defaultValue the fallback value used when {@code value} is {@code null} or blank
+     * @return the normalized lowercase string, or {@code defaultValue}
+     */
     private String normalize(String value, String defaultValue) {
         return (value == null || value.isBlank()) ? defaultValue : value.trim().toLowerCase();
     }
-    
+
+
+    /**
+     * Validates that the normalized sort order is either {@code "asc"} or {@code "desc"}.
+     *
+     * @param orderName the normalized sort order string to validate
+     * @return the validated {@code orderName}
+     * @throws ResponseStatusException with {@link HttpStatus#BAD_REQUEST} if {@code orderName}
+     *                                is neither {@code "asc"} nor {@code "desc"}
+     */
     private String validateOrder(String orderName){
         if (!Objects.equals(orderName, "asc") && !Objects.equals(orderName, "desc"))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, orderName + " is not a valid sorting order.");
