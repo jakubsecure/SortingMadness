@@ -44,6 +44,46 @@ Wejściowy format danych:
 }
 ```
 
+## Sortowanie tekstu (/strings-sort)
+
+Napisy są sortowane leksykograficznie według kolejności znaków Unicode (z rozróżnieniem wielkości liter). Endpoint obsługuje wszystkie dostępne algorytmy: `bubble`, `insertion`, `selection`, `merge`, `quick`, `heap`, `bogo`.
+
+Wejściowy format danych:
+
+```json
+{
+  "data": ["gruszka", "jabłko", "banan"],
+  "algorithm": "quick",
+  "order": "asc",
+  "iterations": 100
+}
+```
+
+Wyjściowy format danych:
+
+```json
+{
+  "result": ["banan", "gruszka", "jabłko"],
+  "algorithm": "quick",
+  "time": 0.0005
+}
+```
+
+## Sortowanie obiektów tekstowych według atrybutu (/string-objects-sort)
+
+Każdy wiersz reprezentuje obiekt, a `index` wskazuje tekstowy atrybut używany do sortowania leksykograficznego. Dostępne są te same algorytmy i kierunki sortowania co dla pozostałych endpointów.
+
+```json
+{
+  "data": [["Anna", "Kowalska"], ["Jan", "Nowak"], ["Alicja", "Wiśniewska"]],
+  "algorithm": "merge",
+  "order": "asc",
+  "index": 0
+}
+```
+
+Odpowiedź zawiera posortowane wiersze w polu `result`, nazwę algorytmu w `algorithm` oraz czas wykonania w sekundach w `time`.
+
 Wyjściowy format danych:
 
 ```

@@ -21,6 +21,10 @@ public class SortingMechanism {
 
     private long objects[][];
 
+    private String[][] stringObjects;
+
+    private String[] strings;
+
     private final Integer iterations;
 
 
@@ -33,11 +37,27 @@ public class SortingMechanism {
         this.iterations = iterations;
     }
 
+    public SortingMechanism(String[] values, String ord, Integer iterations) {
+        validateNumberOfIterations(iterations);
+        this.strings = values;
+        this.order = ord;
+        this.iterations = iterations;
+    }
+
     public SortingMechanism(long[][] objs, String ord, int index, Integer iterations) {
         validateSortIndex(objs, index);
         validateNumberOfIterations(iterations);
 
         this.objects = objs;
+        this.order = ord;
+        this.sortIndex = index;
+        this.iterations = iterations;
+    }
+
+    public SortingMechanism(String[][] objs, String ord, int index, Integer iterations) {
+        validateStringSortIndex(objs, index);
+        validateNumberOfIterations(iterations);
+        this.stringObjects = objs;
         this.order = ord;
         this.sortIndex = index;
         this.iterations = iterations;
@@ -55,11 +75,21 @@ public class SortingMechanism {
             sortNumbers(sorter, isDesc);
         } else if (objects != null) {
             sortObjects(sorter, isDesc);
+        } else if (strings != null) {
+            sortStrings(sorter, isDesc);
+        } else if (stringObjects != null) {
+            sortStringObjects(sorter, isDesc);
         }
 
         long endTime = System.nanoTime();
         long nanoDuration = endTime - startTime;
         return (nanoDuration / 1000000.0) / 1000.0;
+    }
+
+    private void sortStrings(Sorters sorter, boolean isDesc) {
+        if (strings.length <= 1) return;
+        Comparator<String> comparator = isDesc ? Comparator.reverseOrder() : Comparator.naturalOrder();
+        sorter.sort(strings, comparator, new IterationContext(iterations));
     }
 
     private void sortNumbers( Sorters sorter, boolean isDesc) {
@@ -88,6 +118,13 @@ public class SortingMechanism {
         sorter.sort(objects, comparator, new IterationContext(iterations));
     }
 
+    private void sortStringObjects(Sorters sorter, boolean isDesc) {
+        if (stringObjects.length <= 1) return;
+        Comparator<String[]> comparator = Comparator.comparing(row -> row[sortIndex]);
+        if (isDesc) comparator = comparator.reversed();
+        sorter.sort(stringObjects, comparator, new IterationContext(iterations));
+    }
+
     private void validateSortIndex(long[][] objs, int index) {
         if (index < 0) {
             throw new IllegalArgumentException("Sort index cannot be negative: " + index);
@@ -100,6 +137,19 @@ public class SortingMechanism {
                 throw new IllegalArgumentException(
                         "Sort index " + index + " is out of bounds for row " + i + " (row length: " + objs[i].length + ")"
                 );
+            }
+        }
+    }
+
+    private void validateStringSortIndex(String[][] objs, int index) {
+        if (index < 0) throw new IllegalArgumentException("Sort index cannot be negative: " + index);
+        for (int i = 0; i < objs.length; i++) {
+            if (objs[i] == null) throw new IllegalArgumentException("Row at index " + i + " cannot be null");
+            if (index >= objs[i].length) {
+                throw new IllegalArgumentException("Sort index " + index + " is out of bounds for row " + i + " (row length: " + objs[i].length + ")");
+            }
+            for (int j = 0; j < objs[i].length; j++) {
+                if (objs[i][j] == null) throw new IllegalArgumentException("Value at row " + i + ", column " + j + " cannot be null");
             }
         }
     }
@@ -122,6 +172,10 @@ public class SortingMechanism {
     public long[][] getObjects(){
         return this.objects;
     }
+
+    public String[][] getStringObjects() { return this.stringObjects; }
+
+    public String[] getStrings() { return this.strings; }
 
     // accepting null for not defined iteration count
     private void validateNumberOfIterations(Integer iterations) {

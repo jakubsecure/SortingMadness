@@ -10,8 +10,12 @@ import org.springframework.web.server.ResponseStatusException;
 import pl.put.poznan.sorting.logic.SortingMechanism;
 import pl.put.poznan.sorting.rest.Requests.ObjectSortRequest;
 import pl.put.poznan.sorting.rest.Requests.SortRequest;
+import pl.put.poznan.sorting.rest.Requests.StringSortRequest;
+import pl.put.poznan.sorting.rest.Requests.StringObjectSortRequest;
 import pl.put.poznan.sorting.rest.Responses.ObjectSortResponse;
 import pl.put.poznan.sorting.rest.Responses.SortResponse;
+import pl.put.poznan.sorting.rest.Responses.StringSortResponse;
+import pl.put.poznan.sorting.rest.Responses.StringObjectSortResponse;
 
 import java.util.Objects;
 
@@ -86,6 +90,51 @@ public class SortingController {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
             return new ObjectSortResponse(sorter.getObjects(), algorithm, time);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
+        }
+    }
+
+    /** Sorts strings in lexicographical order using any supported algorithm. */
+    @PostMapping(path = "/strings-sort", consumes = "application/json", produces = "application/json")
+    public StringSortResponse sortStrings(@RequestBody StringSortRequest request) {
+        if (request == null || request.getData() == null || request.getData().length == 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
+        }
+
+        String algorithm = normalize(request.getAlgorithm(), "bubble");
+        String order = validateOrder(normalize(request.getOrder(), "asc"));
+        String[] data = request.getData().clone();
+        for (int i = 0; i < data.length; i++) {
+            if (data[i] == null) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "String at index " + i + " cannot be null.");
+            }
+        }
+
+        try {
+            SortingMechanism sorter = new SortingMechanism(data, order, request.getIterations());
+            double time = sorter.sort(algorithm);
+            return new StringSortResponse(sorter.getStrings(), algorithm, time);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
+        }
+    }
+
+    /** Sorts string-based objects by the selected field in lexicographical order. */
+    @PostMapping(path = "/string-objects-sort", consumes = "application/json", produces = "application/json")
+    public StringObjectSortResponse sortStringObjects(@RequestBody StringObjectSortRequest request) {
+        if (request == null || request.getData() == null || request.getData().length == 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
+        }
+
+        String algorithm = normalize(request.getAlgorithm(), "bubble");
+        String order = validateOrder(normalize(request.getOrder(), "asc"));
+        int index = request.getIndex() == null ? 0 : request.getIndex();
+
+        try {
+            SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
+            double time = sorter.sort(algorithm);
+            return new StringObjectSortResponse(sorter.getStringObjects(), algorithm, time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
