@@ -57,7 +57,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new SortResponse(sorter.getNumbers(), algorithm, time);
+            return new SortResponse(sorter.getNumbers(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
@@ -89,7 +89,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new ObjectSortResponse(sorter.getObjects(), algorithm, time);
+            return new ObjectSortResponse(sorter.getObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
@@ -114,7 +114,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(data, order, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new StringSortResponse(sorter.getStrings(), algorithm, time);
+            return new StringSortResponse(sorter.getStrings(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
@@ -134,7 +134,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new StringObjectSortResponse(sorter.getStringObjects(), algorithm, time);
+            return new StringObjectSortResponse(sorter.getStringObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }

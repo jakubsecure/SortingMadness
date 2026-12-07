@@ -13,6 +13,8 @@ import java.util.Comparator;
  */
 public class SortingMechanism {
 
+    private String usedAlgorithm;
+
     private final String order;
 
     private int sortIndex = 0;
@@ -66,6 +68,7 @@ public class SortingMechanism {
     public double sort(String text) {
 
         Sorters sorter = resolveSorter(text);
+        this.usedAlgorithm = sorter.name().toLowerCase();
 
         boolean isDesc = "desc".equalsIgnoreCase(order);
 
@@ -158,10 +161,19 @@ public class SortingMechanism {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException("Sorting algorithm name cannot be empty");
         }
-        try {
-            return Sorters.valueOf(text.trim().toUpperCase());
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Unsupported sorting algorithm: " + text, e);
+
+        if(text.equals("auto"))
+        {
+            AlgorithmSelection aSelect = new AlgorithmSelection(this);
+            return aSelect.selectAlgorithm();
+        }
+        else
+        {
+            try {
+                return Sorters.valueOf(text.trim().toUpperCase());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Unsupported sorting algorithm: " + text, e);
+            }
         }
     }
 
@@ -176,6 +188,14 @@ public class SortingMechanism {
     public String[][] getStringObjects() { return this.stringObjects; }
 
     public String[] getStrings() { return this.strings; }
+
+    public Integer getIterations() { return this.iterations; }
+
+    public int getSortIndex() { return this.sortIndex; }
+
+    public String getOrder() { return this.order; }
+
+    public String getUsedAlgorithm() { return usedAlgorithm; }
 
     // accepting null for not defined iteration count
     private void validateNumberOfIterations(Integer iterations) {
