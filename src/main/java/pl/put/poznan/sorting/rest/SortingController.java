@@ -21,7 +21,7 @@ import java.util.Objects;
 
 
 /**
- * REST controller exposing endpoints for sorting numeric arrays, (text data - to be implemented) and complex objects.
+ * REST controller exposing endpoints for sorting numeric arrays, string arrays and complex objects (string based and numeric).
  * <p>
  * Handles input validation, normalizes optional request parameters (such as default
  * algorithm {@code "bubble"} and default sort order {@code "asc"}), delegates execution
@@ -57,7 +57,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new SortResponse(sorter.getNumbers(), algorithm, time);
+            return new SortResponse(sorter.getNumbers(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
@@ -89,13 +89,24 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new ObjectSortResponse(sorter.getObjects(), algorithm, time);
+            return new ObjectSortResponse(sorter.getObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
 
-    /** Sorts strings in lexicographical order using any supported algorithm. */
+    /**
+     * Sorts an array of strings in lexicographical order using the requested algorithm and sort order.
+     *
+     * @param request the JSON request payload containing string data and optional
+     *                sorting parameters ({@code algorithm}, {@code order}, {@code iterations})
+     * @return a {@link StringSortResponse} containing the sorted strings, resolved algorithm name,
+     *         and elapsed execution time
+     * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
+     *                                 if any element in {@code data} is {@code null},
+     *                                 if {@code order} is invalid, or if {@link SortingMechanism}
+     *                                 rejects the input or algorithm
+     */
     @PostMapping(path = "/strings-sort", consumes = "application/json", produces = "application/json")
     public StringSortResponse sortStrings(@RequestBody StringSortRequest request) {
         if (request == null || request.getData() == null || request.getData().length == 0) {
@@ -114,13 +125,25 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(data, order, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new StringSortResponse(sorter.getStrings(), algorithm, time);
+            return new StringSortResponse(sorter.getStrings(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
 
-    /** Sorts string-based objects by the selected field in lexicographical order. */
+    /**
+     * Sorts an array of string-based objects in lexicographical order using the requested
+     * algorithm, sort order, and field index.
+     *
+     * @param request the JSON request payload containing string-based object data, optional field
+     *                {@code index} (defaults to {@code 0}), and optional sorting parameters
+     *                ({@code algorithm}, {@code order}, {@code iterations})
+     * @return a {@link StringObjectSortResponse} containing the sorted string objects, resolved
+     *         algorithm name, and elapsed execution time
+     * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
+     *                                 if {@code order} is invalid, or if {@link SortingMechanism}
+     *                                 rejects the input, field index, or algorithm
+     */
     @PostMapping(path = "/string-objects-sort", consumes = "application/json", produces = "application/json")
     public StringObjectSortResponse sortStringObjects(@RequestBody StringObjectSortRequest request) {
         if (request == null || request.getData() == null || request.getData().length == 0) {
@@ -134,7 +157,7 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
-            return new StringObjectSortResponse(sorter.getStringObjects(), algorithm, time);
+            return new StringObjectSortResponse(sorter.getStringObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
