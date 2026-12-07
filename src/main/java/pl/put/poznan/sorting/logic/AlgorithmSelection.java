@@ -7,7 +7,7 @@ import java.util.Objects;
 
 public class AlgorithmSelection {
 
-    private boolean isAsc;
+    private final boolean isAsc;
 
     private int sortIndex = 0;
 
