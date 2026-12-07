@@ -11,7 +11,7 @@ Aplikacja służąca do sortowania zbiorów danych różnymi algorytmami. Ma pom
 
 Wejściowy format danych:
 
-```
+```json
 {
   "data": [8, 3, 5, 1],
   "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
@@ -22,7 +22,7 @@ Wejściowy format danych:
 
 Wyjściowy format danych:
 
-```
+```json
 {
   "result": [1, 3, 5, 8],
   "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
@@ -34,7 +34,7 @@ Wyjściowy format danych:
 
 Wejściowy format danych:
 
-```
+```json
 {
   "data": [[8, 3, 5], [1, 3, 6]],
   "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
@@ -86,11 +86,15 @@ Odpowiedź zawiera posortowane wiersze w polu `result`, nazwę algorytmu w `algo
 
 Wyjściowy format danych:
 
-```
+```json
 {
-  "result": [[1, 3, 6], [8, 3, 5]],
-  "algorithm": "quick/bubble/merge/insertion/selection/heap/bogo/auto",
-  "time": 0.002 // [s]
+  "result": [
+    ["Alicja", "Wiśniewska"],
+    ["Anna", "Kowalska"],
+    ["Jan", "Nowak"]
+  ],
+  "algorithm": "merge",
+  "time": 0.001
 }
 ```
 
