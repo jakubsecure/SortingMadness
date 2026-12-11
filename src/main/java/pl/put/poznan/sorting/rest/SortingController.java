@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import pl.put.poznan.sorting.logic.SortingMechanism;
+import pl.put.poznan.sorting.logic.Utils.SortingMechanism;
 import pl.put.poznan.sorting.rest.Requests.ObjectSortRequest;
 import pl.put.poznan.sorting.rest.Requests.SortRequest;
 import pl.put.poznan.sorting.rest.Requests.StringSortRequest;

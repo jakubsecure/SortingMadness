@@ -1,7 +1,6 @@
 package pl.put.poznan.sorting.logic.Utils;
 
 
-
 /**
  * Tracks the iteration count and checks whether a configured step limit has been reached.
  * <p>
@@ -10,8 +9,18 @@ package pl.put.poznan.sorting.logic.Utils;
  * {@code true}.
  */
 public class IterationContext {
+
+    /**
+     * Stores iterations limit, if ({@code null}) then every step is permitted.
+     */
     private Integer maxIterations = null;
+    /**
+     * Stores current iteration count.
+     */
     private int currentIterations = 0;
+    /**
+     * Flag storing whether the limit of iterations has been reached.
+     */
     private boolean isLimitReached = false;
 
 
