@@ -71,6 +71,7 @@
                 </executions>
                 <configuration>
                     <source>${java.version}</source>
+                    <show>private</show>
                     <failOnError>false</failOnError>
                     <skip>false</skip>
                 </configuration>

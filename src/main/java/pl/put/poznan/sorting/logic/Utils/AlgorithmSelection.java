@@ -1,4 +1,4 @@
-package pl.put.poznan.sorting.logic;
+package pl.put.poznan.sorting.logic.Utils;
 
 import pl.put.poznan.sorting.logic.Algorithms.Sorters;
 
