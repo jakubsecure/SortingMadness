@@ -1,11 +1,15 @@
 package pl.put.poznan.sorting.logic.Utils;
 
 import pl.put.poznan.sorting.logic.Algorithms.Sorters;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 
 
 public class AlgorithmSelection {
+
+    private static final Logger log = LoggerFactory.getLogger(AlgorithmSelection.class);
 
     private final boolean isAsc;
 
@@ -37,6 +41,7 @@ public class AlgorithmSelection {
 
     public Sorters selectAlgorithm() {
         if ( numbers != null ) {
+            log.debug("Auto-selecting for long[] (length={})", numbers.length);
             return evaluateDataset(
                     numbers.length,
                     (i, j) -> Long.compare(numbers[i], numbers[j]),
@@ -45,6 +50,7 @@ public class AlgorithmSelection {
             );
         }
         if ( objects != null ) {
+            log.debug("Auto-selecting for long[][] (rows={}, sortIndex={})", objects.length, sortIndex);
             return evaluateDataset(
                     objects.length,
                     (i, j) -> Long.compare(objects[i][sortIndex], objects[j][sortIndex]),
@@ -53,6 +59,7 @@ public class AlgorithmSelection {
             );
         }
         if ( strings != null ) {
+            log.debug("Auto-selecting for string[][] (rows={})", strings.length);
             return evaluateDataset(
                     strings.length,
                     (i, j) -> compareStrings(strings[i], strings[j]),
@@ -61,6 +68,7 @@ public class AlgorithmSelection {
             );
         }
         if ( stringObjects != null ) {
+            log.debug("Auto-selecting for string[][] (rows={}, sortIndex={})", stringObjects.length, sortIndex);
             return evaluateDataset(
                     stringObjects.length,
                     (i, j) -> compareStrings(stringObjects[i][sortIndex], stringObjects[j][sortIndex]),
@@ -68,39 +76,46 @@ public class AlgorithmSelection {
                     Sorters.MERGE
             );
         }
-
+        log.debug("No dataset present; defaulting to INSERTION");
         return Sorters.INSERTION;
     }
 
 
     private Sorters evaluateDataset(int length, IndexComparator comparator, Sorters reverseFallback, Sorters defaultAlgorithm) {
         if (length <= 30) {
+            log.debug("Small dataset ({} elements), using INSERTION", length);
             return Sorters.INSERTION;
         }
 
         double sortedness = measureSortedness(length, isAsc, comparator);
+        log.debug("Sortedness measured: {} (ascending={})", sortedness, isAsc);
 
         if (sortedness >= 0.8) {
+            log.debug("Highly sorted ({}), using INSERTION", sortedness);
             return Sorters.INSERTION;
         }
 
         if (iterations != null && iterations > 0) {
             if (iterations < length - 1) {
+                log.debug("Number of iterations ({}) lower than length ({}), using SELECTION", iterations, length);
                 return Sorters.SELECTION;
             }
             if (iterations < (int) (1.5 * length)) {
+                log.debug("Number of iterations ({}) lower than 1.5*length ({}), using INSERTION", iterations, length);
                 return Sorters.INSERTION;
             }
         }
 
         if (sortedness <= 0.2) {
+            log.debug("Low sortedness ({}), using reverseFallback: {}", sortedness, reverseFallback);
             return reverseFallback;
         }
-
+        log.debug("Falling back to default algorithm: {}", defaultAlgorithm);
         return defaultAlgorithm;
     }
 
     private double measureSortedness(int length, boolean ascending, IndexComparator comparator) {
+        log.debug("Measuring sortedness (length: {}, ascending:{}, comparator:{})", length, isAsc, comparator);
         if (length <= 1) {
             return 1.0;
         }

@@ -1,6 +1,5 @@
 package pl.put.poznan.sorting.logic.Utils;
 
-
 /**
  * Tracks the iteration count and checks whether a configured step limit has been reached.
  * <p>
