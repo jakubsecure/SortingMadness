@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 public class MergeSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(MergeSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
-        log.info("Started MergeSort, data length:{}",data.length);
+        log.debug("Started MergeSort, data length:{}",data.length);
         if (data.length < 2) {
             return;
         }
@@ -31,7 +31,7 @@ public class MergeSort<T> implements SortInterface<T> {
         mergeSort(data, aux, mid + 1, right, comparator, ctx);
 
         if (!ctx.NextStep()) {
-            log.info("MergeSort iteration limit reached, data might not be sorted");
+            log.debug("MergeSort iteration limit reached, data might not be sorted");
             return;
         }
 

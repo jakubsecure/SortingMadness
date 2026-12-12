@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 public class QuickSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(QuickSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
-        log.info("Started QuickSort, data length:{}",data.length);
+        log.debug("Started QuickSort, data length:{}",data.length);
         quickSort(data, 0, data.length - 1, comparator, ctx);
     }
 
@@ -19,7 +19,7 @@ public class QuickSort<T> implements SortInterface<T> {
             return;
         }
         if (!ctx.NextStep()){
-            log.info("QuickSort iteration limit reached, data might not be sorted");
+            log.debug("QuickSort iteration limit reached, data might not be sorted");
             return;
         }
 

@@ -10,10 +10,10 @@ import org.slf4j.LoggerFactory;
 public class SelectionSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(SelectionSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
-        log.info("Started SelectionSort, data length:{}",data.length);
+        log.debug("Started SelectionSort, data length:{}",data.length);
         for (int i = 0; i < data.length - 1; i++) {
             if(!ctx.NextStep()){
-                log.info("SelectionSort iteration limit reached, data might not be sorted");
+                log.debug("SelectionSort iteration limit reached, data might not be sorted");
                 return;
             }
 

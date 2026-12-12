@@ -20,6 +20,9 @@ import java.util.Comparator;
  */
 public class SortingMechanism {
 
+    /**
+     * Logger for SortingMechanism class
+     */
     private static final Logger log = LoggerFactory.getLogger(SortingMechanism.class);
     /**
      * Lowercase name of the sorting algorithm that was actually used.
@@ -167,7 +170,10 @@ public class SortingMechanism {
         long endTime = System.nanoTime();
         long nanoDuration = endTime - startTime;
 
-        log.debug("Sort completed in {} ns ({} s)", nanoDuration, nanoDuration / 1000000000.0);
+        if (log.isDebugEnabled()) {
+            log.debug("Sort completed in {} ns ({} s)", nanoDuration, nanoDuration / 1000000000.0);
+        }
+
         return (nanoDuration / 1000000.0) / 1000.0;
     }
 
@@ -279,7 +285,7 @@ public class SortingMechanism {
         }
         for (int i = 0; i < objs.length; i++) {
             if (objs[i] == null){
-                log.debug("Row at string index {} cannot be null",i);
+                log.debug("Row at string index {} cannot be null", i);
                 throw new IllegalArgumentException("Row at index " + i + " cannot be null");
             }
             if (index >= objs[i].length) {

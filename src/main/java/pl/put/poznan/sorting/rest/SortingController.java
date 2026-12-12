@@ -35,6 +35,10 @@ import java.util.Objects;
 @RequestMapping("/api")
 public class SortingController {
 
+    /**
+     * Logger for SortingController class
+     */
+    private static final Logger log = LoggerFactory.getLogger(SortingController.class);
 
     /**
      * Sorts an array of numbers using the requested algorithm and sort order.
@@ -47,7 +51,6 @@ public class SortingController {
      *                                if {@code order} is invalid, or if {@link SortingMechanism}
      *                                rejects the input or algorithm
      */
-    private static final Logger log = LoggerFactory.getLogger(SortingController.class);
     @PostMapping(path = {"/sort", "/numbers-sort"}, consumes = "application/json", produces = "application/json")
     public SortResponse sort(@RequestBody SortRequest request) {
 

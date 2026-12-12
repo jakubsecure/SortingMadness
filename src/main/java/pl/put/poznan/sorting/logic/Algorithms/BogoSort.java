@@ -11,10 +11,10 @@ import org.slf4j.LoggerFactory;
 public class BogoSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(BogoSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
-        log.info("Started BogoSort, data length:{}",data.length);
+        log.debug("Started BogoSort, data length:{}",data.length);
         while (!isSorted(data, comparator)) {
             if (!ctx.NextStep()){
-                log.info("BogoSort: iteration limit reached, data might not be sorted");
+                log.debug("BogoSort: iteration limit reached, data might not be sorted");
                 return;
             }
             shuffle(data);
