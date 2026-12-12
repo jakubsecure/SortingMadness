@@ -4,8 +4,13 @@ import pl.put.poznan.sorting.logic.Utils.IterationContext;
 
 import java.util.Comparator;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class QuickSort<T> implements SortInterface<T> {
+    private static final Logger log = LoggerFactory.getLogger(QuickSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
+        log.info("Started QuickSort, data length:{}",data.length);
         quickSort(data, 0, data.length - 1, comparator, ctx);
     }
 
@@ -13,7 +18,10 @@ public class QuickSort<T> implements SortInterface<T> {
         if (low >= high || ctx.getIsLimitReached()) {
             return;
         }
-        if (!ctx.NextStep()) return;
+        if (!ctx.NextStep()){
+            log.info("QuickSort iteration limit reached, data might not be sorted");
+            return;
+        }
 
         int pivotIndex = partition(data, low, high, comparator);
         quickSort(data, low, pivotIndex - 1, comparator, ctx);

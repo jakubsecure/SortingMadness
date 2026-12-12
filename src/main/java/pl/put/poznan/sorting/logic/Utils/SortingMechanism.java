@@ -3,6 +3,8 @@ package pl.put.poznan.sorting.logic.Utils;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import pl.put.poznan.sorting.logic.Algorithms.Sorters;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -17,6 +19,8 @@ import java.util.Comparator;
  * </p>
  */
 public class SortingMechanism {
+
+    private static final Logger log = LoggerFactory.getLogger(SortingMechanism.class);
     /**
      * Lowercase name of the sorting algorithm that was actually used.
      */
@@ -137,23 +141,33 @@ public class SortingMechanism {
 
         Sorters sorter = resolveSorter(text);
         this.usedAlgorithm = sorter.name().toLowerCase();
+        log.debug("Resolved sorter: requested='{}', resolved='{}'", text, usedAlgorithm);
 
         boolean isDesc = "desc".equalsIgnoreCase(order);
+        log.debug("Sort direction: descending={}", isDesc);
 
         long startTime = System.nanoTime();
 
         if (numbers != null) {
+            log.debug("Sorting 1D numbers (size={})", numbers.length);
             sortNumbers(sorter, isDesc);
         } else if (objects != null) {
+            log.debug("Sorting 2D numbers (rows={}, sortIndex={})", objects.length, sortIndex);
             sortObjects(sorter, isDesc);
         } else if (strings != null) {
+            log.debug("Sorting 1D strings (size={})", strings.length);
             sortStrings(sorter, isDesc);
         } else if (stringObjects != null) {
+            log.debug("Sorting 2D strings (rows={}, sortIndex={})", stringObjects.length, sortIndex);
             sortStringObjects(sorter, isDesc);
+        } else{
+            log.debug("No dataset configured, nothing to sort");
         }
 
         long endTime = System.nanoTime();
         long nanoDuration = endTime - startTime;
+
+        log.debug("Sort completed in {} ns ({} s)", nanoDuration, nanoDuration / 1000000000.0);
         return (nanoDuration / 1000000.0) / 1000.0;
     }
 
@@ -230,16 +244,20 @@ public class SortingMechanism {
      * @throws IllegalArgumentException if validation fails
      */
     private void validateSortIndex(long[][] objs, int index) {
+        log.debug("Validating long Sort Index");
         if (index < 0) {
-            throw new IllegalArgumentException("Sort index cannot be negative: " + index);
+            log.debug("Long sort index cannot be negative: {}",index);
+            throw new IllegalArgumentException("Long sort index cannot be negative: " + index);
         }
         for (int i = 0; i < objs.length; i++) {
             if (objs[i] == null) {
-                throw new IllegalArgumentException("Row at index " + i + " cannot be null");
+                log.debug("Row at long index {} cannot be null",i);
+                throw new IllegalArgumentException("Row at long index " + i + " cannot be null");
             }
             if (index >= objs[i].length) {
+                log.debug("Long sort index {} is out of bound for row {} (row length: {})",index, i, objs[i].length);
                 throw new IllegalArgumentException(
-                        "Sort index " + index + " is out of bounds for row " + i + " (row length: " + objs[i].length + ")"
+                        "Long sort index " + index + " is out of bounds for row " + i + " (row length: " + objs[i].length + ")"
                 );
             }
         }
@@ -254,14 +272,25 @@ public class SortingMechanism {
      * @throws IllegalArgumentException if validation fails
      */
     private void validateStringSortIndex(String[][] objs, int index) {
-        if (index < 0) throw new IllegalArgumentException("Sort index cannot be negative: " + index);
+        log.debug("Validating String Sort Index");
+        if (index < 0){
+            log.debug("String sort index cannot be negative: {}",index);
+            throw new IllegalArgumentException("Sort index cannot be negative: " + index);
+        }
         for (int i = 0; i < objs.length; i++) {
-            if (objs[i] == null) throw new IllegalArgumentException("Row at index " + i + " cannot be null");
+            if (objs[i] == null){
+                log.debug("Row at string index {} cannot be null",i);
+                throw new IllegalArgumentException("Row at index " + i + " cannot be null");
+            }
             if (index >= objs[i].length) {
+                log.debug("String sort index {} is out of bound for row {} (row length: {})",index, i, objs[i].length);
                 throw new IllegalArgumentException("Sort index " + index + " is out of bounds for row " + i + " (row length: " + objs[i].length + ")");
             }
             for (int j = 0; j < objs[i].length; j++) {
-                if (objs[i][j] == null) throw new IllegalArgumentException("Value at row " + i + ", column " + j + " cannot be null");
+                if (objs[i][j] == null){
+                    log.debug("Value at row {}, column {} cannot be null", i, j);
+                    throw new IllegalArgumentException("Value at row " + i + ", column " + j + " cannot be null");
+                }
             }
         }
     }
@@ -275,7 +304,9 @@ public class SortingMechanism {
      * @throws IllegalArgumentException if {@code text} is {@code null}, blank, or unrecognized
      */
     private Sorters resolveSorter(String text) {
+        log.debug("Resolving Sorter");
         if (text == null || text.isBlank()) {
+            log.debug("Sorting algorithm name cannot be empty");
             throw new IllegalArgumentException("Sorting algorithm name cannot be empty");
         }
 
@@ -289,6 +320,7 @@ public class SortingMechanism {
             try {
                 return Sorters.valueOf(text.trim().toUpperCase());
             } catch (IllegalArgumentException e) {
+                log.debug("Unsupported sorting algorithm: {}",text);
                 throw new IllegalArgumentException("Unsupported sorting algorithm: " + text, e);
             }
         }
@@ -301,7 +333,10 @@ public class SortingMechanism {
      * @throws ResponseStatusException with {@link HttpStatus#BAD_REQUEST} if {@code iterations} is less than {@code 0}
      */
     private void validateNumberOfIterations(Integer iterations) {
-        if (iterations != null && iterations < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Number of iterations cannot be negative.");
+        if (iterations != null && iterations < 0){
+            log.debug("Number of iterations cannot be negative.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Number of iterations cannot be negative.");
+        }
     }
 
 

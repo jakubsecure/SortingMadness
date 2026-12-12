@@ -4,17 +4,28 @@ import pl.put.poznan.sorting.logic.Utils.IterationContext;
 
 import java.util.Comparator;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class HeapSort<T> implements SortInterface<T> {
+    private static final Logger log = LoggerFactory.getLogger(HeapSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
+        log.info("Started HeapSort, data length:{}",data.length);
         int n = data.length;
 
         for (int i = n / 2 - 1; i >= 0; i--) {
-            if (!ctx.NextStep()) return;
+            if (!ctx.NextStep()) {
+                log.info("HeapSort: iteration limit reached, data might not be sorted");
+                return;
+            }
             heapify(data, n, i, comparator);
         }
 
         for (int end = n - 1; end > 0; end--) {
-            if (!ctx.NextStep()) return;
+            if (!ctx.NextStep()){
+                log.info("HeapSort: iteration limit reached, data might not be sorted");
+                return;
+            }
             swap(data, 0, end);
             heapify(data, end, 0, comparator);
         }
