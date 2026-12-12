@@ -77,7 +77,7 @@ public class SortingController {
      *                {@code index}, and optional sorting parameters ({@code algorithm},
      *                {@code order}, {@code iterations})
      * @return an {@link ObjectSortResponse} containing the sorted objects, resolved algorithm
-     *         name, and elapsed exe cution time
+     *         name, and elapsed execution time
      * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
      *                                if {@code order} is invalid, or if {@link SortingMechanism}
      *                                rejects the input or algorithm
