@@ -5,8 +5,13 @@ import pl.put.poznan.sorting.logic.Utils.IterationContext;
 import java.util.Arrays;
 import java.util.Comparator;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class MergeSort<T> implements SortInterface<T> {
+    private static final Logger log = LoggerFactory.getLogger(MergeSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
+        log.info("Started MergeSort, data length:{}",data.length);
         if (data.length < 2) {
             return;
         }
@@ -25,7 +30,10 @@ public class MergeSort<T> implements SortInterface<T> {
         mergeSort(data, aux, left, mid, comparator, ctx);
         mergeSort(data, aux, mid + 1, right, comparator, ctx);
 
-        if (!ctx.NextStep()) return;
+        if (!ctx.NextStep()) {
+            log.info("MergeSort iteration limit reached, data might not be sorted");
+            return;
+        }
 
         merge(data, aux, left, mid, right, comparator);
     }

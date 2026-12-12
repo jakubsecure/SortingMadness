@@ -4,10 +4,18 @@ import pl.put.poznan.sorting.logic.Utils.IterationContext;
 
 import java.util.Comparator;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class InsertionSort<T> implements SortInterface<T> {
+    private static final Logger log = LoggerFactory.getLogger(InsertionSort.class);
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
+        log.info("Started InsertionSort, data length:{}",data.length);
         for (int i = 1; i < data.length; i++) {
-            if (!ctx.NextStep()) return;
+            if (!ctx.NextStep()){
+                log.info("InsertionSort iteration limit reached, data might not be sorted");
+                return;
+            }
             T key = data[i];
             int j = i - 1;
 

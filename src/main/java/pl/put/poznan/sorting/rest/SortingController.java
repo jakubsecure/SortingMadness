@@ -17,6 +17,9 @@ import pl.put.poznan.sorting.rest.Responses.SortResponse;
 import pl.put.poznan.sorting.rest.Responses.StringSortResponse;
 import pl.put.poznan.sorting.rest.Responses.StringObjectSortResponse;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.Objects;
 
 
@@ -44,21 +47,25 @@ public class SortingController {
      *                                if {@code order} is invalid, or if {@link SortingMechanism}
      *                                rejects the input or algorithm
      */
+    private static final Logger log = LoggerFactory.getLogger(SortingController.class);
     @PostMapping(path = {"/sort", "/numbers-sort"}, consumes = "application/json", produces = "application/json")
     public SortResponse sort(@RequestBody SortRequest request) {
 
         if (request == null || request.getData() == null || request.getData().length == 0) {
+            log.info("Rejected numeric sorting request: missing or empty data");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
         String order = validateOrder(normalize(request.getOrder(), "asc"));
-
+        log.info("Numeric sort requested: size={}, algorithm={}, order={}", request.getData().length, algorithm, order);
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, request.getIterations());
             double time = sorter.sort(algorithm);
+            log.info("Numeric sort completed: usedAlgorithm={}, elapsedSeconds={}", sorter.getUsedAlgorithm(), time);
             return new SortResponse(sorter.getNumbers(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
+            log.info("Numeric sort failed: {}", e.getMessage());
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
@@ -70,7 +77,7 @@ public class SortingController {
      *                {@code index}, and optional sorting parameters ({@code algorithm},
      *                {@code order}, {@code iterations})
      * @return an {@link ObjectSortResponse} containing the sorted objects, resolved algorithm
-     *         name, and elapsed execution time
+     *         name, and elapsed exe cution time
      * @throws ResponseStatusException if {@code request} or its {@code data} array is missing/empty,
      *                                if {@code order} is invalid, or if {@link SortingMechanism}
      *                                rejects the input or algorithm
@@ -79,18 +86,21 @@ public class SortingController {
     public ObjectSortResponse sortObjects(@RequestBody ObjectSortRequest request) {
 
         if (request == null || request.getData() == null || request.getData().length == 0) {
+            log.info("Rejected object sorting request: missing or empty data");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
         String order = validateOrder(normalize(request.getOrder(), "asc"));
+        log.info("Object sort requested: size={}, algorithm={}, order={}", request.getData().length, algorithm, order);
         int index = request.getIndex() == null ? 0 : request.getIndex();
-
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
+            log.info("Object sort completed: usedAlgorithm={}, elapsedSeconds={}", sorter.getUsedAlgorithm(), time);
             return new ObjectSortResponse(sorter.getObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
+            log.info("Object sort failed: {}", e.getMessage());
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
@@ -110,11 +120,13 @@ public class SortingController {
     @PostMapping(path = "/strings-sort", consumes = "application/json", produces = "application/json")
     public StringSortResponse sortStrings(@RequestBody StringSortRequest request) {
         if (request == null || request.getData() == null || request.getData().length == 0) {
+            log.info("Rejected string sorting request: missing or empty data");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
         String order = validateOrder(normalize(request.getOrder(), "asc"));
+        log.info("String sort requested: size={}, algorithm={}, order={}", request.getData().length, algorithm, order);
         String[] data = request.getData().clone();
         for (int i = 0; i < data.length; i++) {
             if (data[i] == null) {
@@ -125,8 +137,10 @@ public class SortingController {
         try {
             SortingMechanism sorter = new SortingMechanism(data, order, request.getIterations());
             double time = sorter.sort(algorithm);
+            log.info("String sort completed: usedAlgorithm={}, elapsedSeconds={}", sorter.getUsedAlgorithm(), time);
             return new StringSortResponse(sorter.getStrings(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
+            log.info("String sort failed: {}", e.getMessage());
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
@@ -147,18 +161,22 @@ public class SortingController {
     @PostMapping(path = "/string-objects-sort", consumes = "application/json", produces = "application/json")
     public StringObjectSortResponse sortStringObjects(@RequestBody StringObjectSortRequest request) {
         if (request == null || request.getData() == null || request.getData().length == 0) {
+            log.info("Rejected string-based object sorting request: missing or empty data");
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Field 'data' is required.");
         }
 
         String algorithm = normalize(request.getAlgorithm(), "bubble");
         String order = validateOrder(normalize(request.getOrder(), "asc"));
+        log.info("String-based object sort requested: size={}, algorithm={}, order={}", request.getData().length, algorithm, order);
         int index = request.getIndex() == null ? 0 : request.getIndex();
 
         try {
             SortingMechanism sorter = new SortingMechanism(request.getData().clone(), order, index, request.getIterations());
             double time = sorter.sort(algorithm);
+            log.info("String-based object sort completed: usedAlgorithm={}, elapsedSeconds={}", sorter.getUsedAlgorithm(), time);
             return new StringObjectSortResponse(sorter.getStringObjects(), sorter.getUsedAlgorithm(), time);
         } catch (IllegalArgumentException e) {
+            log.info("String-based object sort failed: {}", e.getMessage());
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
         }
     }
