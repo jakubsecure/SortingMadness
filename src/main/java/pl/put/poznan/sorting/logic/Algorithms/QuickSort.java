@@ -7,13 +7,33 @@ import java.util.Comparator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Sorts elements using the quick sort algorithm.
+ */
 public class QuickSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(QuickSort.class);
+
+    /**
+     * Sorts the array by dividing it around pivot elements.
+     *
+     * @param data array to sort
+     * @param comparator comparator used to compare elements
+     * @param ctx context that keeps track of the iteration limit
+     */
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         log.debug("Started QuickSort, data length:{}",data.length);
         quickSort(data, 0, data.length - 1, comparator, ctx);
     }
 
+    /**
+     * Recursively sorts the elements below and above the pivot.
+     *
+     * @param data array to sort
+     * @param low first index of the range
+     * @param high last index of the range
+     * @param comparator comparator used to compare elements
+     * @param ctx context that keeps track of the iteration limit
+     */
     private void quickSort(T[] data, int low, int high, Comparator<? super T> comparator, IterationContext ctx) {
         if (low >= high || ctx.getIsLimitReached()) {
             return;
@@ -28,6 +48,15 @@ public class QuickSort<T> implements SortInterface<T> {
         quickSort(data, pivotIndex + 1, high, comparator, ctx);
     }
 
+    /**
+     * Moves smaller elements before the pivot and larger elements after it.
+     *
+     * @param data array containing the elements
+     * @param low first index of the range
+     * @param high last index of the range
+     * @param comparator comparator used to compare elements
+     * @return index of the pivot after partitioning
+     */
     private int partition(T[] data, int low, int high, Comparator<? super T> comparator) {
 
         T pivot = data[high];
@@ -44,6 +73,13 @@ public class QuickSort<T> implements SortInterface<T> {
         return i + 1;
     }
 
+    /**
+     * Exchanges two elements in the array.
+     *
+     * @param data array containing the elements
+     * @param i index of the first element
+     * @param j index of the second element
+     */
     private void swap(T[] data, int i, int j) {
         T tmp = data[i];
         data[i] = data[j];

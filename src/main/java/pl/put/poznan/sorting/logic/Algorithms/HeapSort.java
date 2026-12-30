@@ -7,8 +7,19 @@ import java.util.Comparator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Sorts elements using the heap sort algorithm.
+ */
 public class HeapSort<T> implements SortInterface<T> {
     private static final Logger log = LoggerFactory.getLogger(HeapSort.class);
+
+    /**
+     * Sorts the array by creating a heap and removing its largest element.
+     *
+     * @param data array to sort
+     * @param comparator comparator used to compare elements
+     * @param ctx context that keeps track of the iteration limit
+     */
     public void sort(T[] data, Comparator<? super T> comparator, IterationContext ctx) {
         log.debug("Started HeapSort, data length:{}",data.length);
         int n = data.length;
@@ -31,6 +42,14 @@ public class HeapSort<T> implements SortInterface<T> {
         }
     }
 
+    /**
+     * Makes sure that the heap has the largest element at position {@code i}.
+     *
+     * @param data array containing the heap
+     * @param n number of elements in the heap
+     * @param i index from which the heap is checked
+     * @param comparator comparator used to compare elements
+     */
     private void heapify(T[] data, int n, int i, Comparator<? super T> comparator) {
         int largest = i;
         int left = 2 * i + 1;
@@ -49,6 +68,13 @@ public class HeapSort<T> implements SortInterface<T> {
         }
     }
 
+    /**
+     * Exchanges two elements in the array.
+     *
+     * @param data array containing the elements
+     * @param i index of the first element
+     * @param j index of the second element
+     */
     private void swap(T[] data, int i, int j) {
         T tmp = data[i];
         data[i] = data[j];
